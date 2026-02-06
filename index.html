@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Cash App</title>
+<link rel="stylesheet" href="cashapp-styles.css">
+</head>
+<body>
+<div class="phone-frame">
+
+<div class="status-bar light-bg" id="statusBar">
+    <span>9:41</span>
+    <div class="status-icons">📶 🔋</div>
+</div>
+
+<div class="screen active" id="home">
+    <div class="home-header">
+        <div class="app-title">Money</div>
+        <div class="profile-pic" onclick="showScreen('profile')"></div>
+    </div>
+
+    <div class="balance-card">
+        <div class="balance-header">
+            <span class="balance-label">Cash Balance</span>
+            <span class="account-link">Account &amp; Routing ›</span>
+        </div>
+        <div class="balance-amount" id="balanceAmount">$88.44</div>
+        <div class="action-buttons">
+            <button class="btn-action" onclick="showScreen('addCash')">Add Cash</button>
+            <button class="btn-action" onclick="showScreen('cashOut')">Cash Out</button>
+        </div>
+    </div>
+
+    <div class="assets-grid">
+        <!-- Savings -->
+        <div class="asset-card" onclick="showScreen('savingsDetail')">
+            <div class="asset-header">
+                <span class="asset-name">Savings</span>
+                <span class="asset-chevron">›</span>
+            </div>
+            <div class="asset-icon savings-icon">⭐</div>
+            <div class="asset-value">$0.00</div>
+            <div class="asset-change">Save for a goal</div>
+        </div>
+        <div class="asset-card" onclick="showScreen('bitcoinDetail')">
+            <div class="asset-header">
+                <span class="asset-name">Bitcoin</span>
+                <span class="asset-chevron">›</span>
+            </div>
+            <div class="asset-chart">
+                <svg width="100%" height="100%" viewBox="0 0 120 40" preserveAspectRatio="none">
+                    <polyline points="0,32 20,28 40,30 60,18 80,22 100,12 120,8" fill="none" stroke="#00D9FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="asset-value">$92.05</div>
+            <div class="asset-change change-up">↑ 0.50% today</div>
+        </div>
+        <div class="asset-card" onclick="showScreen('stocksDetail')">
+            <div class="asset-header">
+                <span class="asset-name">Stocks</span>
+                <span class="asset-chevron">›</span>
+            </div>
+            <div class="asset-chart">
+                <svg width="100%" height="100%" viewBox="0 0 120 40" preserveAspectRatio="none">
+                    <polyline points="0,10 20,14 40,8 60,18 80,16 100,24 120,28" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="asset-value">$2,995.85</div>
+            <div class="asset-change change-down">↓ 0.80% today</div>
+        </div>
+        <div class="tax-filing-card" onclick="alert('Tax filing coming soon')">
+            <div>
+                <div class="tax-text">Free<br>tax<br>filing</div>
+                <span class="tax-chevron">›</span>
+            </div>
+            <div class="folder-icon">📁</div>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="addCash">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <span class="screen-title">Add Cash</span>
+    </div>
+    <div class="amount-display-area">
+        <input class="amount-input" id="cashInput" value="$0" readonly>
+        <div class="amount-sublabel">Enter amount</div>
+    </div>
+    <div class="keypad">
+        <button class="key" onclick="addDigit('1')">1</button>
+        <button class="key" onclick="addDigit('2')">2</button>
+        <button class="key" onclick="addDigit('3')">3</button>
+        <button class="key" onclick="addDigit('4')">4</button>
+        <button class="key" onclick="addDigit('5')">5</button>
+        <button class="key" onclick="addDigit('6')">6</button>
+        <button class="key" onclick="addDigit('7')">7</button>
+        <button class="key" onclick="addDigit('8')">8</button>
+        <button class="key" onclick="addDigit('9')">9</button>
+        <button class="key" onclick="addDigit('.')">.</button>
+        <button class="key" onclick="addDigit('0')">0</button>
+        <button class="key" onclick="deleteDigit()">⌫</button>
+        <button class="key action-key" onclick="confirmAddCash()" id="addCashBtn">Add Cash</button>
+    </div>
+</div>
+
+<div class="screen" id="cashOut">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <span class="screen-title">Cash Out</span>
+    </div>
+    <div class="amount-display-area">
+        <input class="amount-input" id="cashOutInput" value="$0" readonly>
+        <div class="amount-sublabel" id="availableBalanceLabel">Available: $88.44</div>
+    </div>
+    <div class="keypad">
+        <button class="key" onclick="addDigitOut('1')">1</button>
+        <button class="key" onclick="addDigitOut('2')">2</button>
+        <button class="key" onclick="addDigitOut('3')">3</button>
+        <button class="key" onclick="addDigitOut('4')">4</button>
+        <button class="key" onclick="addDigitOut('5')">5</button>
+        <button class="key" onclick="addDigitOut('6')">6</button>
+        <button class="key" onclick="addDigitOut('7')">7</button>
+        <button class="key" onclick="addDigitOut('8')">8</button>
+        <button class="key" onclick="addDigitOut('9')">9</button>
+        <button class="key" onclick="addDigitOut('.')">.</button>
+        <button class="key" onclick="addDigitOut('0')">0</button>
+        <button class="key" onclick="deleteDigitOut()">⌫</button>
+        <button class="key action-key" onclick="confirmCashOut()" id="cashOutBtn" disabled>Cash Out</button>
+    </div>
+</div>
+
+<div class="screen" id="activity">
+    <div class="screen-header" style="padding-bottom:10px;">
+        <span class="screen-title">Activity</span>
+    </div>
+    <div class="activity-filters" id="activityFilters">
+        <div class="filter-chip active" data-filter="all">All</div>
+        <div class="filter-chip" data-filter="sent">Sent</div>
+        <div class="filter-chip" data-filter="received">Received</div>
+        <div class="filter-chip" data-filter="bitcoin">Bitcoin</div>
+        <div class="filter-chip" data-filter="stocks">Stocks</div>
+    </div>
+    <div class="transaction-list" id="transactionList"></div>
+</div>
+
+<div class="screen" id="pay">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <span class="screen-title">Pay</span>
+    </div>
+    <div class="pay-recipient-area">
+        <input class="pay-recipient-input" id="payRecipientInput" placeholder="To: Person, $Cashtag, or Phone" oninput="filterSuggestions(this.value)">
+    </div>
+    <div class="pay-suggestions" id="paySuggestions"></div>
+    <div class="amount-display-area" style="padding-top:20px;">
+        <input class="amount-input" id="payInput" value="$0" readonly>
+        <div class="amount-sublabel">Enter amount to pay</div>
+    </div>
+    <div class="keypad">
+        <button class="key" onclick="addDigitPay('1')">1</button>
+        <button class="key" onclick="addDigitPay('2')">2</button>
+        <button class="key" onclick="addDigitPay('3')">3</button>
+        <button class="key" onclick="addDigitPay('4')">4</button>
+        <button class="key" onclick="addDigitPay('5')">5</button>
+        <button class="key" onclick="addDigitPay('6')">6</button>
+        <button class="key" onclick="addDigitPay('7')">7</button>
+        <button class="key" onclick="addDigitPay('8')">8</button>
+        <button class="key" onclick="addDigitPay('9')">9</button>
+        <button class="key" onclick="addDigitPay('.')">.</button>
+        <button class="key" onclick="addDigitPay('0')">0</button>
+        <button class="key" onclick="deleteDigitPay()">⌫</button>
+        <button class="key action-key" onclick="confirmPay()" id="payBtn">Pay</button>
+    </div>
+</div>
+
+<div class="screen" id="search">
+    <div class="screen-header" style="padding-bottom:10px;">
+        <span class="screen-title">Search</span>
+    </div>
+    <div class="search-input-area">
+        <input class="search-input" id="searchInput" placeholder="Search name, $Cashtag, or phone" oninput="filterSearchResults(this.value)">
+    </div>
+    <div class="search-results" id="searchResults">
+    </div>
+</div>
+
+<div class="screen" id="profile">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <span class="screen-title">Profile</span>
+    </div>
+    <div class="profile-avatar-section">
+        <div class="profile-pic-large" id="profilePicLarge">
+            <div class="edit-avatar-btn">✎</div>
+        </div>
+        <div class="profile-display-name" id="profileDisplayName">John Doe</div>
+        <div class="profile-display-tag" id="profileDisplayTag">$johndoe</div>
+        <div class="color-picker" id="colorPicker">
+            <div class="color-option active" style="background:linear-gradient(135deg,#667eea,#764ba2,#f093fb)" onclick="changeProfileColor(this,'linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%)')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#f093fb,#f5576c)" onclick="changeProfileColor(this,'linear-gradient(135deg,#f093fb 0%,#f5576c 100%)')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#4facfe,#00f2fe)" onclick="changeProfileColor(this,'linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#43e97b,#38f9d7)" onclick="changeProfileColor(this,'linear-gradient(135deg,#43e97b 0%,#38f9d7 100%)')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#fa709a,#fee140)" onclick="changeProfileColor(this,'linear-gradient(135deg,#fa709a 0%,#fee140 100%)')"></div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <div class="profile-section-title">Personal Info</div>
+        <div class="profile-field" onclick="showScreen('editProfile')">
+            <span class="field-label">Name</span>
+            <span class="field-value" id="profileFieldName">John Doe</span>
+        </div>
+        <div class="profile-field" onclick="showScreen('editProfile')">
+            <span class="field-label">$Cashtag</span>
+            <span class="field-value" id="profileFieldTag">$johndoe</span>
+        </div>
+        <div class="profile-field" onclick="showScreen('editProfile')">
+            <span class="field-label">Phone</span>
+            <span class="field-value" id="profileFieldPhone">+1 (555) 123-4567</span>
+        </div>
+        <div class="profile-field" onclick="showScreen('editProfile')">
+            <span class="field-label">Email</span>
+            <span class="field-value" id="profileFieldEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ce6e3e4e2cce9e1ede5e0a2efe3e1">[email&#160;protected]</a></span>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="editProfile">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('profile')">←</button>
+        <span class="screen-title">Edit Profile</span>
+    </div>
+    <div class="edit-field-group">
+        <div class="edit-field-label">Full Name</div>
+        <input class="edit-field-input" id="editName" value="John Doe" placeholder="Full Name">
+    </div>
+    <div class="edit-field-group">
+        <div class="edit-field-label">$Cashtag</div>
+        <input class="edit-field-input" id="editTag" value="johndoe" placeholder="Your cashtag">
+    </div>
+    <div class="edit-field-group">
+        <div class="edit-field-label">Phone Number</div>
+        <input class="edit-field-input" id="editPhone" value="+1 (555) 123-4567" placeholder="+1 (555) 000-0000" type="tel">
+    </div>
+    <div class="edit-field-group">
+        <div class="edit-field-label">Email</div>
+        <input class="edit-field-input" id="editEmail" value="john@email.com" placeholder="you@email.com" type="email">
+    </div>
+    <div class="save-btn-container">
+        <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+    </div>
+</div>
+
+<div class="screen" id="savingsDetail">
+    <div class="detail-header-gradient">
+        <button class="detail-back-btn" onclick="showScreen('home')">←</button>
+        <div class="detail-asset-name">Savings</div>
+        <div class="detail-balance">$0.00</div>
+        <div class="detail-change">Save for a goal</div>
+    </div>
+    <div class="detail-actions">
+        <div class="detail-action-card" onclick="showScreen('savingsAddMoney')">
+            <div class="detail-action-icon">💰</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Add Money</div>
+                <div class="detail-action-desc">Transfer to savings goals</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('savingsWithdraw')">
+            <div class="detail-action-icon">💵</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Withdraw</div>
+                <div class="detail-action-desc">Move savings to cash balance</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('savingsGoal')">
+            <div class="detail-action-icon">🎯</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Create Goal</div>
+                <div class="detail-action-desc">Set a savings target</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('savingsAutoSave')">
+            <div class="detail-action-icon">🔄</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Auto Save</div>
+                <div class="detail-action-desc">Schedule automatic transfers</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('savingsRoundsUp')">
+            <div class="detail-action-icon">🪙</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Rounds Up</div>
+                <div class="detail-action-desc">Round purchases up to the nearest dollar</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('savingsHistory')">
+            <div class="detail-action-icon">📜</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">History</div>
+                <div class="detail-action-desc">View all savings activity</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="savingsGoal">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('savingsDetail')">←</button>
+        <span class="screen-title">Create Goal</span>
+    </div>
+    <div class="sub-screen-content">
+        <div class="goal-input-card">
+            <div class="goal-input-label">Goal Amount</div>
+            <div class="goal-amount-row">
+                <span class="goal-dollar">$</span>
+                <input class="goal-amount-input" id="goalAmountInput" placeholder="0.00" type="number" inputmode="decimal">
+            </div>
+            <div class="goal-input-label" style="margin-top:12px;">Goal Name</div>
+            <input class="goal-name-input" id="goalNameInput" placeholder="e.g. Vacation, New Phone…">
+            <button class="goal-set-btn" onclick="addGoal()">Set Goal</button>
+        </div>
+        <div class="existing-goals-title">My Goals</div>
+        <div id="goalsList"></div>
+    </div>
+</div>
+
+<div class="screen" id="savingsAutoSave">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('savingsDetail')">←</button>
+        <span class="screen-title">Auto Save</span>
+    </div>
+    <div class="sub-screen-content">
+        <div class="autosave-card">
+            <div class="autosave-toggle-row">
+                <span class="autosave-label">Auto Save</span>
+                <div class="toggle-switch on" id="autoSaveToggle" onclick="toggleAutoSave()">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+            <div class="autosave-option">
+                <span class="autosave-option-label">Amount</span>
+                <span class="autosave-option-value" id="autoSaveAmount">$25.00</span>
+            </div>
+            <div class="autosave-option">
+                <span class="autosave-option-label">Frequency</span>
+                <span class="autosave-option-value" id="autoSaveFreq">Weekly</span>
+            </div>
+            <div class="autosave-option">
+                <span class="autosave-option-label">Next Transfer</span>
+                <span class="autosave-option-value" style="color:#555;">Feb 7, 2026</span>
+            </div>
+        </div>
+        <div class="autosave-info">
+            <span class="autosave-info-icon">💡</span>
+            <div class="autosave-info-text">Auto Save will automatically transfer money from your Cash Balance to Savings on your selected schedule. You can change or pause this at any time.</div>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="savingsRoundsUp">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('savingsDetail')">←</button>
+        <span class="screen-title">Rounds Up</span>
+    </div>
+    <div class="sub-screen-content">
+        <div class="roundup-card">
+            <div class="roundup-header">
+                <div class="roundup-label-group">
+                    <span class="roundup-title">Round Up Purchases</span>
+                    <span class="roundup-subtitle">Every payment rounds up</span>
+                </div>
+                <div class="toggle-switch on" id="roundupToggle" onclick="toggleRoundup()">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+            <div class="roundup-example">
+                <div class="roundup-example-title">How it works</div>
+                <div class="roundup-example-row">
+                    <span class="roundup-example-label">Coffee shop</span>
+                    <span class="roundup-example-value">$3.40 → $1.00 saved</span>
+                </div>
+                <div class="roundup-example-row">
+                    <span class="roundup-example-label">Gas station</span>
+                    <span class="roundup-example-value">$47.23 → $0.77 saved</span>
+                </div>
+                <div class="roundup-example-row">
+                    <span class="roundup-example-label">Groceries</span>
+                    <span class="roundup-example-value">$62.88 → $0.12 saved</span>
+                </div>
+                <div class="roundup-total">
+                    <span class="roundup-total-label">Total Rounded Up</span>
+                    <span class="roundup-total-value">$1.89</span>
+                </div>
+            </div>
+        </div>
+        <div class="autosave-info">
+            <span class="autosave-info-icon">🪙</span>
+            <div class="autosave-info-text">When Rounds Up is on, every payment you make is rounded up to the nearest dollar. The difference goes straight into your Savings.</div>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="savingsHistory">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('savingsDetail')">←</button>
+        <span class="screen-title">History</span>
+    </div>
+    <div class="sub-screen-content">
+        <div class="history-summary">
+            <div class="history-summary-label">Total Transactions</div>
+            <div class="history-summary-value" id="historyTotalValue">$0.00</div>
+            <div class="history-summary-sub">Net savings activity</div>
+        </div>
+        <div class="history-list" id="savingsHistoryList">
+            <div style="text-align: center; padding: 40px 20px; color: #999;">
+                <div style="font-size: 48px; margin-bottom: 10px;">📋</div>
+                <div style="font-size: 15px;">No transactions yet</div>
+                <div style="font-size: 13px; margin-top: 5px;">Your savings activity will appear here</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="savingsAddMoney">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('savingsDetail')">←</button>
+        <span class="screen-title">Add to Savings</span>
+    </div>
+    <div class="amount-display-area">
+        <input class="amount-input" id="savingsAddInput" value="$0" readonly>
+        <div class="amount-sublabel">Available: $<span id="availableForSavings">88.44</span></div>
+    </div>
+    <div class="keypad">
+        <button class="key" onclick="addDigitSavings('1')">1</button>
+        <button class="key" onclick="addDigitSavings('2')">2</button>
+        <button class="key" onclick="addDigitSavings('3')">3</button>
+        <button class="key" onclick="addDigitSavings('4')">4</button>
+        <button class="key" onclick="addDigitSavings('5')">5</button>
+        <button class="key" onclick="addDigitSavings('6')">6</button>
+        <button class="key" onclick="addDigitSavings('7')">7</button>
+        <button class="key" onclick="addDigitSavings('8')">8</button>
+        <button class="key" onclick="addDigitSavings('9')">9</button>
+        <button class="key" onclick="addDigitSavings('.')">.</button>
+        <button class="key" onclick="addDigitSavings('0')">0</button>
+        <button class="key" onclick="deleteDigitSavings()">⌫</button>
+        <button class="key action-key" onclick="confirmAddToSavings()" id="confirmAddToSavingsBtn" disabled style="background: #00D632;">Add to Goals</button>
+    </div>
+</div>
+
+<div class="screen" id="savingsWithdraw">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('savingsDetail')">←</button>
+        <span class="screen-title">Withdraw Savings</span>
+    </div>
+    <div class="sub-screen-content">
+        <div style="background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+            <div style="font-size: 13px; color: #999; margin-bottom: 12px; font-weight: 600;">SELECT GOALS TO WITHDRAW FROM</div>
+            <div id="withdrawGoalsList"></div>
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 15px; font-weight: 600; color: #000;">Total Selected:</span>
+                <span style="font-size: 20px; font-weight: 700; color: #00D632;" id="withdrawTotalAmount">$0.00</span>
+            </div>
+        </div>
+        <button class="goal-set-btn" onclick="confirmWithdrawSelected()" id="confirmWithdrawSelectedBtn" style="background: #00D632; width: 100%;">Withdraw to Balance</button>
+    </div>
+</div>
+
+<div class="screen" id="bitcoinDetail">
+    <div class="detail-header-gradient bitcoin-grad">
+        <button class="detail-back-btn" onclick="showScreen('home')">←</button>
+        <div class="detail-asset-name">Bitcoin</div>
+        <div class="detail-balance">$92.05</div>
+        <div class="detail-change">↑ 0.50% today</div>
+    </div>
+    <div class="bitcoin-chart-area">
+        <svg width="100%" height="120" viewBox="0 0 360 120" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="btcGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,95 C30,90 50,85 80,75 S120,60 160,55 S200,40 240,30 S280,20 320,15 L360,10 L360,120 L0,120 Z" fill="url(#btcGrad)"/>
+            <polyline points="0,95 40,88 80,75 120,68 160,55 200,42 240,30 280,22 320,15 360,10" fill="none" stroke="#00D9FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="chart-time-selector">
+            <button class="chart-time-btn active">1D</button>
+            <button class="chart-time-btn">1W</button>
+            <button class="chart-time-btn">1M</button>
+            <button class="chart-time-btn">3M</button>
+            <button class="chart-time-btn">1Y</button>
+            <button class="chart-time-btn">ALL</button>
+        </div>
+    </div>
+    <div class="bitcoin-stats">
+        <div class="bitcoin-stat-card">
+            <div class="bitcoin-stat-label">Balance</div>
+            <div class="bitcoin-stat-value">$92.05</div>
+            <div class="bitcoin-stat-sub">↑ 0.50%</div>
+        </div>
+        <div class="bitcoin-stat-card">
+            <div class="bitcoin-stat-label">BTC Price</div>
+            <div class="bitcoin-stat-value">$98,240</div>
+            <div class="bitcoin-stat-sub">↑ 1.2% today</div>
+        </div>
+        <div class="bitcoin-stat-card">
+            <div class="bitcoin-stat-label">You Own</div>
+            <div class="bitcoin-stat-value">0.000937</div>
+            <div class="bitcoin-stat-sub">BTC</div>
+        </div>
+        <div class="bitcoin-stat-card">
+            <div class="bitcoin-stat-label">Avg. Buy</div>
+            <div class="bitcoin-stat-value">$95,100</div>
+            <div class="bitcoin-stat-sub">Cost basis</div>
+        </div>
+    </div>
+    <div class="detail-actions">
+        <div class="detail-action-card" onclick="showScreen('buyBitcoin')">
+            <div class="detail-action-icon" style="background:#e8f9fc;">📈</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Buy Bitcoin</div>
+                <div class="detail-action-desc">Add more BTC to your wallet</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('sellBitcoin')">
+            <div class="detail-action-icon" style="background:#fff0f0;">📉</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Sell Bitcoin</div>
+                <div class="detail-action-desc">Convert BTC to cash</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('sendBitcoin')">
+            <div class="detail-action-icon" style="background:#e8fff0;">📤</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Send Bitcoin</div>
+                <div class="detail-action-desc">Send BTC to someone</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="buyBitcoin">
+    <div class="crypto-action-header">
+        <button class="crypto-action-back" onclick="showScreen('bitcoinDetail')">←</button>
+        <div class="crypto-action-title">Buy Bitcoin</div>
+        <div class="crypto-action-sub">Current price: $98,240</div>
+    </div>
+    <div class="crypto-input-card">
+        <div class="crypto-input-label">Amount in USD</div>
+        <div class="crypto-input-row">
+            <span class="crypto-currency-badge">USD</span>
+            <input class="crypto-input-field" id="buyBtcInput" placeholder="0.00" type="number" inputmode="decimal" oninput="updateBtcEquiv('buy')">
+        </div>
+        <div class="crypto-equivalent">You will receive: <span id="buyBtcEquiv">0.00000000 BTC</span></div>
+    </div>
+    <div class="crypto-input-card">
+        <div class="crypto-info-row"><span class="crypto-info-label">BTC Price</span><span class="crypto-info-value">$98,240.00</span></div>
+        <div class="crypto-info-row"><span class="crypto-info-label">Transaction Fee</span><span class="crypto-info-value" id="buyFee">$0.00</span></div>
+        <div class="crypto-info-row"><span class="crypto-info-label">Total Cost</span><span class="crypto-info-value" id="buyTotal">$0.00</span></div>
+    </div>
+    <button class="crypto-action-btn buy-btn" onclick="confirmBuyBitcoin()">Buy Bitcoin</button>
+</div>
+
+<div class="screen" id="sellBitcoin">
+    <div class="crypto-action-header">
+        <button class="crypto-action-back" onclick="showScreen('bitcoinDetail')">←</button>
+        <div class="crypto-action-title">Sell Bitcoin</div>
+        <div class="crypto-action-sub">Balance: 0.000937 BTC</div>
+    </div>
+    <div class="crypto-input-card">
+        <div class="crypto-input-label">Amount in BTC</div>
+        <div class="crypto-input-row">
+            <span class="crypto-currency-badge">BTC</span>
+            <input class="crypto-input-field" id="sellBtcInput" placeholder="0.000000" type="number" inputmode="decimal" oninput="updateBtcEquiv('sell')">
+        </div>
+        <div class="crypto-equivalent">You will receive: <span id="sellBtcEquiv">$0.00</span></div>
+    </div>
+    <div class="crypto-input-card">
+        <div class="crypto-info-row"><span class="crypto-info-label">BTC Price</span><span class="crypto-info-value">$98,240.00</span></div>
+        <div class="crypto-info-row"><span class="crypto-info-label">Transaction Fee</span><span class="crypto-info-value" id="sellFee">$0.00</span></div>
+        <div class="crypto-info-row"><span class="crypto-info-label">You Receive</span><span class="crypto-info-value" id="sellTotal">$0.00</span></div>
+    </div>
+    <button class="crypto-action-btn sell-btn" onclick="confirmSellBitcoin()">Sell Bitcoin</button>
+</div>
+
+<div class="screen" id="sendBitcoin">
+    <div class="crypto-action-header">
+        <button class="crypto-action-back" onclick="showScreen('bitcoinDetail')">←</button>
+        <div class="crypto-action-title">Send Bitcoin</div>
+        <div class="crypto-action-sub">Balance: 0.000937 BTC</div>
+    </div>
+    <div class="send-recipient-card">
+        <div class="crypto-input-label" style="margin-bottom:8px;">Recipient</div>
+        <input class="send-recipient-input" id="sendBtcRecipient" placeholder="$Cashtag, email, or BTC address" oninput="updateBtcEquiv('send')">
+    </div>
+    <div class="crypto-input-card">
+        <div class="crypto-input-label">Amount in BTC</div>
+        <div class="crypto-input-row">
+            <span class="crypto-currency-badge">BTC</span>
+            <input class="crypto-input-field" id="sendBtcInput" placeholder="0.000000" type="number" inputmode="decimal" oninput="updateBtcEquiv('send')">
+        </div>
+        <div class="crypto-equivalent">Value: <span id="sendBtcEquiv">$0.00</span></div>
+    </div>
+    <div class="crypto-input-card">
+        <div class="crypto-info-row"><span class="crypto-info-label">Network Fee</span><span class="crypto-info-value" id="sendFee">$0.00</span></div>
+        <div class="crypto-info-row"><span class="crypto-info-label">Total BTC</span><span class="crypto-info-value" id="sendTotal">0.000000 BTC</span></div>
+    </div>
+    <button class="crypto-action-btn send-btn" onclick="confirmSendBitcoin()">Send Bitcoin</button>
+</div>
+
+<div class="screen" id="stocksDetail">
+    <div class="detail-header-gradient stocks-grad">
+        <button class="detail-back-btn" onclick="showScreen('home')">←</button>
+        <div class="detail-asset-name">Stocks</div>
+        <div class="detail-balance">$2,995.85</div>
+        <div class="detail-change">↓ 0.80% today</div>
+    </div>
+    <div class="stocks-portfolio-title">Portfolio</div>
+    <div class="portfolio-item">
+        <div class="stock-icon" style="color:#555;">AAPL</div>
+        <div class="stock-info"><div class="stock-symbol">Apple Inc.</div><div class="stock-name">AAPL</div></div>
+        <div class="stock-value-info"><div class="stock-price">$1,204.50</div><div class="stock-change change-up">↑ 1.2%</div></div>
+    </div>
+    <div class="portfolio-item">
+        <div class="stock-icon" style="color:#555;">GOOGL</div>
+        <div class="stock-info"><div class="stock-symbol">Alphabet Inc.</div><div class="stock-name">GOOGL</div></div>
+        <div class="stock-value-info"><div class="stock-price">$892.30</div><div class="stock-change change-down">↓ 0.4%</div></div>
+    </div>
+    <div class="portfolio-item">
+        <div class="stock-icon" style="color:#555;">TSLA</div>
+        <div class="stock-info"><div class="stock-symbol">Tesla Inc.</div><div class="stock-name">TSLA</div></div>
+        <div class="stock-value-info"><div class="stock-price">$549.05</div><div class="stock-change change-up">↑ 2.8%</div></div>
+    </div>
+    <div class="portfolio-item">
+        <div class="stock-icon" style="color:#555;">AMZN</div>
+        <div class="stock-info"><div class="stock-symbol">Amazon.com</div><div class="stock-name">AMZN</div></div>
+        <div class="stock-value-info"><div class="stock-price">$350.00</div><div class="stock-change change-down">↓ 1.1%</div></div>
+    </div>
+    <div style="padding:16px 20px 0;">
+        <div class="detail-action-card" onclick="showScreen('buyStocks')">
+            <div class="detail-action-icon" style="background:#f0eeff;">📊</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Buy Stocks</div>
+                <div class="detail-action-desc">Invest in more stocks</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+        <div class="detail-action-card" onclick="showScreen('sellStocks')">
+            <div class="detail-action-icon" style="background:#ffebee;">💰</div>
+            <div class="detail-action-info">
+                <div class="detail-action-title">Sell Stocks</div>
+                <div class="detail-action-desc">Sell your investments</div>
+            </div>
+            <span class="detail-action-chevron">›</span>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="buyStocks">
+    <div class="stocks-action-header">
+        <button class="stocks-action-back" onclick="showScreen('stocksDetail')">←</button>
+        <div class="stocks-action-title">Buy Stocks</div>
+        <div class="stocks-action-sub">Invest in fractional shares</div>
+    </div>
+    <div class="stock-selector-card">
+        <div class="stock-selector-label">Select Stock</div>
+        <div class="stock-option selected" id="stockOpt0" onclick="selectStock(0)">
+            <div class="stock-option-icon">AAPL</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Apple Inc.</div><div class="stock-option-name">AAPL</div></div>
+            <span class="stock-option-price">$228.50</span>
+        </div>
+        <div class="stock-option" id="stockOpt1" onclick="selectStock(1)">
+            <div class="stock-option-icon">GOOGL</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Alphabet Inc.</div><div class="stock-option-name">GOOGL</div></div>
+            <span class="stock-option-price">$195.20</span>
+        </div>
+        <div class="stock-option" id="stockOpt2" onclick="selectStock(2)">
+            <div class="stock-option-icon">TSLA</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Tesla Inc.</div><div class="stock-option-name">TSLA</div></div>
+            <span class="stock-option-price">$403.70</span>
+        </div>
+        <div class="stock-option" id="stockOpt3" onclick="selectStock(3)">
+            <div class="stock-option-icon">AMZN</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Amazon.com</div><div class="stock-option-name">AMZN</div></div>
+            <span class="stock-option-price">$224.90</span>
+        </div>
+    </div>
+    <div class="stocks-input-card">
+        <div class="stocks-input-label">Investment Amount</div>
+        <div class="stocks-input-row">
+            <span class="stocks-dollar">$</span>
+            <input class="stocks-input-field" id="buyStockAmount" placeholder="0.00" type="number" inputmode="decimal" oninput="updateStockShares()">
+        </div>
+        <div class="stocks-shares-equiv">You will get: <span id="stockSharesEquiv">0 shares</span></div>
+    </div>
+    <button class="stocks-buy-btn" onclick="confirmBuyStocks()">Buy Shares</button>
+</div>
+
+<div class="screen" id="sellStocks">
+    <div class="stocks-action-header">
+        <button class="stocks-action-back" onclick="showScreen('stocksDetail')">←</button>
+        <div class="stocks-action-title">Sell Stocks</div>
+        <div class="stocks-action-sub">Sell your investments</div>
+    </div>
+    <div class="stock-selector-card">
+        <div class="stock-selector-label">Select Stock to Sell</div>
+        <div class="stock-option selected" id="sellStockOpt0" onclick="selectSellStock(0)">
+            <div class="stock-option-icon">AAPL</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Apple Inc.</div><div class="stock-option-name">AAPL • 5.27 shares</div></div>
+            <span class="stock-option-price">$228.50</span>
+        </div>
+        <div class="stock-option" id="sellStockOpt1" onclick="selectSellStock(1)">
+            <div class="stock-option-icon">GOOGL</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Alphabet Inc.</div><div class="stock-option-name">GOOGL • 4.57 shares</div></div>
+            <span class="stock-option-price">$195.20</span>
+        </div>
+        <div class="stock-option" id="sellStockOpt2" onclick="selectSellStock(2)">
+            <div class="stock-option-icon">TSLA</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Tesla Inc.</div><div class="stock-option-name">TSLA • 1.36 shares</div></div>
+            <span class="stock-option-price">$403.70</span>
+        </div>
+        <div class="stock-option" id="sellStockOpt3" onclick="selectSellStock(3)">
+            <div class="stock-option-icon">AMZN</div>
+            <div class="stock-option-info"><div class="stock-option-symbol">Amazon.com</div><div class="stock-option-name">AMZN • 1.56 shares</div></div>
+            <span class="stock-option-price">$224.90</span>
+        </div>
+    </div>
+    <div class="stocks-input-card">
+        <div class="stocks-input-label">Number of Shares</div>
+        <div class="stocks-input-row">
+            <input class="stocks-input-field" id="sellStockShares" placeholder="0.00" type="number" inputmode="decimal" step="0.01" oninput="updateSellStockValue()">
+        </div>
+        <div class="stocks-shares-equiv">You will receive: <span id="sellStockValueEquiv">$0.00</span></div>
+    </div>
+    <button class="stocks-buy-btn" onclick="confirmSellStocks()" style="background: #FF3B30;">Sell Shares</button>
+</div>
+
+<div class="bottom-nav">
+    <div class="nav-item active" id="navHome" onclick="navTo('home', this)">
+        <span class="nav-icon">🏠</span>
+    </div>
+    <div class="nav-item" id="navActivity" onclick="navTo('activity', this)">
+        <span class="nav-icon">📊</span>
+    </div>
+    <div class="nav-item" id="navPay" onclick="navTo('pay', this)">
+        <span class="nav-icon">💸</span>
+    </div>
+    <div class="nav-item" id="navSearch" onclick="navTo('search', this)">
+        <span class="nav-icon">🔍</span>
+    </div>
+</div>
+
+</div>
+
+
+<script src="cashapp-script.js"></script>
+</body>
+</html>
